@@ -86,7 +86,7 @@ button {
   --c-cream: #F6F2EB;
   --c-brown: #655546;
   --c-sage:  #81876B;
-  --font-display: 'Cormorant', 'Times New Roman', serif;
+  --font-display: 'Manrope', sans-serif;
   --ease:     cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 
