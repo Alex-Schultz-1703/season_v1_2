@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEASONS - Цветочное ателье</title>
+  <meta name="description" content="SEASONS - флористический бренд авторских букетов, сезонных композиций и свадебной флористики. Балашиха, ул. Заречная, д. 32.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Manrope:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Cormorant:ital,wght@0,300;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    /* Header Socials */
+    .header-socials { display: flex; align-items: center; gap: 10px; }
+    .header-socials__link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-surface-soft); color: var(--color-noir); text-decoration: none; transition: transform var(--transition-smooth), background-color var(--transition-smooth), color var(--transition-smooth); flex-shrink: 0; }
+    .header-socials__link:hover { background-color: var(--color-noir); color: #FFFFFF; transform: translateY(-2px); }
+    .header-socials__text { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1; }
+    .header-socials__icon { width: 19px; height: 19px; fill: currentColor; }
+    @media (max-width: 640px) {
+      .header-socials { gap: 6px; }
+      .header-socials__link { width: 38px; height: 38px; }
+      .header-socials__text { font-size: 0.65rem; }
+      .header-socials__icon { width: 16px; height: 16px; }
+    }
+    @media (hover: none) {
+      .header-socials__link:hover { transform: none; background-color: var(--color-surface-soft); color: var(--color-noir); }
+    }
+
+    /* Catalog Actions & More Button */
+    .catalog__actions { display: flex; justify-content: center; margin-top: 52px; }
+    .catalog__more-btn { min-width: 220px; background-color: var(--color-surface); border-color: var(--color-border-dark); color: var(--color-noir); }
+    .catalog__more-btn:hover { background-color: var(--color-noir); border-color: var(--color-noir); color: #FFFFFF; }
+    @media (max-width: 640px) {
+      .catalog__actions { margin-top: 36px; }
+      .catalog__more-btn { width: 100%; }
+    }
+
+    /* Order Choice Modal */
+    .order-choice { position: fixed; inset: 0; z-index: 260; visibility: hidden; pointer-events: none; display: flex; align-items: center; justify-content: center; padding: 20px; transition: visibility 0.3s ease; }
+    .order-choice--active { visibility: visible; pointer-events: auto; }
+    .order-choice__overlay { position: absolute; inset: 0; background-color: rgba(20, 20, 20, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.3s ease; }
+    .order-choice--active .order-choice__overlay { opacity: 1; }
+    .order-choice__dialog { position: relative; background-color: var(--color-surface); border-radius: 12px; max-width: 420px; width: 100%; padding: 38px 30px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22); transform: translateY(20px); opacity: 0; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); text-align: center; }
+    .order-choice--active .order-choice__dialog { transform: translateY(0); opacity: 1; }
+    .order-choice__close { position: absolute; top: 16px; right: 16px; font-size: 1.25rem; padding: 6px; line-height: 1; color: var(--color-noir-muted); cursor: pointer; transition: color var(--transition-smooth); }
+    .order-choice__close:hover { color: var(--color-noir); }
+    .order-choice__title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 10px; letter-spacing: 0.03em; color: var(--color-noir); }
+    .order-choice__subtitle { font-size: 0.875rem; color: var(--color-noir-muted); line-height: 1.55; margin-bottom: 28px; }
+    .order-choice__actions { display: flex; flex-direction: column; gap: 12px; }
+    .order-choice__btn { width: 100%; padding: 15px 20px; font-size: 0.8125rem; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .order-choice__btn-icon { width: 18px; height: 18px; fill: currentColor; }
+    @media (max-width: 640px) {
+      .order-choice { padding: 0; align-items: flex-end; }
+      .order-choice__dialog { border-radius: 16px 16px 0 0; padding: 32px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+    }
+  </style>
+</head>
+<body class="page is-preloading">
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">
+        <span class="preloader__letter">S</span>
+        <span class="preloader__letter">E</span>
+        <span class="preloader__letter">A</span>
+        <span class="preloader__letter">S</span>
+        <span class="preloader__letter">O</span>
+        <span class="preloader__letter">N</span>
+        <span class="preloader__letter">S</span>
+      </div>
+      <div class="preloader__bar"><span class="preloader__bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="top-bar__container">
+      <div class="top-bar__location">
+        <span class="top-bar__pin">📍</span> Балашиха, ул. Заречная, д. 32<span class="top-bar__hours">&nbsp;|&nbsp; 10:00 - 20:00</span>
+      </div>
+      <div class="top-bar__delivery">
+        Быстрая бережная доставка по Москве и МО от 2 часов
+      </div>
+      <div class="top-bar__contact">
+        <a href="tel:+79255370808" class="top-bar__link">+7 (925) 537-08-08</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <nav class="header__nav" aria-label="Основное меню">
+        <ul class="header__nav-list">
+          <li class="header__nav-item"><a href="#collections" class="header__nav-link">Коллекции</a></li>
+          <li class="header__nav-item"><a href="#catalog" class="header__nav-link">Каталог</a></li>
+          <li class="header__nav-item"><a href="#care" class="header__nav-link">Уход</a></li>
+          <li class="header__nav-item"><a href="#delivery" class="header__nav-link">Доставка</a></li>
+          <li class="header__nav-item"><a href="#contacts" class="header__nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a href="#" class="header__logo brand-logo" aria-label="SEASONS главная">
+        <span class="brand-logo__letter">S</span>
+        <span class="brand-logo__letter brand-logo__letter--accent">
+          E
+          <svg class="brand-logo__petal" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10,2 C13,6 16,10 10,18 C4,10 7,6 10,2 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-logo__letter">A</span>
+        <span class="brand-logo__letter">S</span>
+        <span class="brand-logo__letter">O</span>
+        <span class="brand-logo__letter">N</span>
+        <span class="brand-logo__letter">S</span>
+      </a>
+
+      <div class="header__actions">
+        <button type="button" class="btn btn--outline header__btn js-open-callback">
+          Консультация
+        </button>
+        <div class="header__socials header-socials">
+          <a href="#" class="header-socials__link header-socials__link--max" aria-label="MAX" title="MAX">
+            <span class="header-socials__text">MAX</span>
+          </a>
+          <a href="https://t.me/seasons_flow" target="_blank" rel="noopener noreferrer" class="header-socials__link header-socials__link--tg" aria-label="Telegram" title="Telegram">
+            <svg class="header-socials__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.6 3.6L2.9 10.8C1.6 11.3 1.6 12.1 2.7 12.4L7.5 13.9L18.6 6.9C19.1 6.6 19.6 6.8 19.2 7.1L10.2 15.3H10.1L9.8 19.8C10.2 19.8 10.4 19.6 10.7 19.3L13.1 17L18.1 20.7C19 21.2 19.7 20.9 19.9 19.8L22.9 5.6C23.2 4.3 22.4 3.7 21.6 3.6Z"/>
+            </svg>
+          </a>
+          <a href="https://vk.ru/clubkolekina" target="_blank" rel="noopener noreferrer" class="header-socials__link header-socials__link--vk" aria-label="VK" title="VK">
+            <svg class="header-socials__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.38 13.83h-1.63c-.61 0-.8-.49-1.89-1.58-.96-.93-1.38-1.05-1.62-1.05-.33 0-.43.1-.43.57v1.48c0 .38-.12.58-1.14.58-1.68 0-3.55-1.02-4.87-2.92-1.99-2.82-2.55-4.94-2.55-5.38 0-.24.1-.46.57-.46h1.64c.42 0 .58.19.74.64.81 2.37 2.18 4.45 2.74 4.45.21 0 .31-.1.31-.63v-2.45c-.07-1.13-.66-1.23-.66-1.63 0-.2.16-.39.42-.39h2.56c.36 0 .49.19.49.61v3.31c0 .36.16.49.27.49.21 0 .39-.13.78-.52 1.21-1.36 2.07-3.46 2.07-3.46.11-.24.33-.41.75-.41h1.63c.49 0 .6.25.49.6-.2 0.94-2.23 3.82-2.33 3.98-.24.36-.33.52 0 .96.24.33 1.05 1.03 1.59 1.65.99 1.13 1.75 2.08 1.95 2.74.07.24-.13.37-.55.37z"/>
+            </svg>
+          </a>
+        </div>
+        <button
+          type="button"
+          class="header__burger js-burger"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="header__burger-line"></span>
+          <span class="header__burger-line"></span>
+          <span class="header__burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav js-mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__overlay js-close-mobile-nav"></div>
+    <nav class="mobile-nav__panel" aria-label="Мобильное меню">
+      <div class="mobile-nav__head">
+        <span class="mobile-nav__title">Меню</span>
+        <button type="button" class="mobile-nav__close js-close-mobile-nav" aria-label="Закрыть меню">✕</button>
+      </div>
+      <ul class="mobile-nav__list">
+        <li><a href="#collections" class="mobile-nav__link js-mobile-nav-link">Коллекции</a></li>
+        <li><a href="#catalog" class="mobile-nav__link js-mobile-nav-link">Каталог</a></li>
+        <li><a href="#care" class="mobile-nav__link js-mobile-nav-link">Уход</a></li>
+        <li><a href="#delivery" class="mobile-nav__link js-mobile-nav-link">Доставка</a></li>
+        <li><a href="#contacts" class="mobile-nav__link js-mobile-nav-link">Контакты</a></li>
+      </ul>
+      <div class="mobile-nav__footer">
+        <button type="button" class="btn btn--primary btn--full js-open-callback">Консультация</button>
+        <a href="tel:+79255370808" class="mobile-nav__phone">+7 (925) 537-08-08</a>
+        <p class="mobile-nav__meta">Балашиха, ул. Заречная, д. 32<br>Ежедневно 10:00 - 20:00</p>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page__main">
+
+    <svg class="page-flow-line" preserveAspectRatio="none" aria-hidden="true">
+      <path class="page-flow-line__path" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+
+    <div class="hero-stage" id="hero-stage">
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero__container">
+        <div class="hero__content">
+          <div class="hero__tag"></div>
+          <h1 class="hero__title">
+            <span class="hero__title-full">Искусство живых цветов в ритме природных сезонов</span>
+            <span class="hero__title-short">Дарить - <em>это искусство</em></span>
+          </h1>
+          <p class="hero__description">
+            Создаем букеты со строгой эстетикой, чистыми линиями и гармонией оттенков. Подчеркиваем естественную красоту живого цветка, чтобы каждый заказ радовал с первого взгляда.
+          </p>
+          <div class="hero__actions">
+            <a href="#catalog" class="btn btn--primary hero__btn">Смотреть букеты</a>
+            <button type="button" class="btn btn--outline hero__btn js-open-order-choice">Заказать</button>
+          </div>
+          <div class="hero__info-grid">
+            <div class="hero__info-item">
+              <span class="hero__info-val">100%</span>
+              <span class="hero__info-txt">Свежие поставки 4 раза в неделю</span>
+            </div>
+            <div class="hero__info-item">
+              <span class="hero__info-val">2 ч</span>
+              <span class="hero__info-txt">Среднее время доставки с открыткой</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__media-wrapper">
+          <div class="hero__image-frame">
+            <picture>
+              <source media="(min-width: 901px)" srcset="img/hero/main-hero-16x9.jpg">
+              <img 
+                src="img/hero/main-hero-up.jpg" 
+                alt="SEASONS - Фирменная сезонная флористика" 
+                class="hero__image js-hero-img"
+              >
+            </picture>
+          </div>
+          <div class="hero__caption">
+            <span class="hero__caption-tag">Editorial SEASONS</span>
+            <span class="hero__caption-title">Дарить - это искусство</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker / Marquee -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span class="ticker__item">ДАРИТЬ - ЭТО ИСКУССТВО</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ЕСТЕСТВЕННОСТЬ - ЭТО СТИЛЬ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">СОЗДАЕМ БУКЕТЫ, КОТОРЫЕ ВДОХНОВЛЯЮТ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">SEASONS ATELIER</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ДАРИТЬ - ЭТО ИСКУССТВО</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ЕСТЕСТВЕННОСТЬ - ЭТО СТИЛЬ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">СОЗДАЕМ БУКЕТЫ, КОТОРЫЕ ВДОХНОВЛЯЮТ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">SEASONS ATELIER</span>
+          <span class="ticker__sep">•</span>
+        </div>
+        <div class="ticker__group">
+          <span class="ticker__item">ДАРИТЬ - ЭТО ИСКУССТВО</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ЕСТЕСТВЕННОСТЬ - ЭТО СТИЛЬ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">СОЗДАЕМ БУКЕТЫ, КОТОРЫЕ ВДОХНОВЛЯЮТ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">SEASONS ATELIER</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ДАРИТЬ - ЭТО ИСКУССТВО</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">ЕСТЕСТВЕННОСТЬ - ЭТО СТИЛЬ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">СОЗДАЕМ БУКЕТЫ, КОТОРЫЕ ВДОХНОВЛЯЮТ</span>
+          <span class="ticker__sep">•</span>
+          <span class="ticker__item">SEASONS ATELIER</span>
+          <span class="ticker__sep">•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Handwriting Overlay (desktop dive) -->
+    <div class="hero-stage__script" aria-hidden="true">
+      <div class="hero-stage__script-brand">
+        <span class="hero-stage__script-letter">S</span>
+        <span class="hero-stage__script-letter hero-stage__script-letter--accent">
+          E
+          <svg class="hero-stage__script-petal" viewBox="0 0 20 20">
+            <path d="M10,2 C13,6 16,10 10,18 C4,10 7,6 10,2 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="hero-stage__script-letter">A</span>
+        <span class="hero-stage__script-letter">S</span>
+        <span class="hero-stage__script-letter">O</span>
+        <span class="hero-stage__script-letter">N</span>
+        <span class="hero-stage__script-letter">S</span>
+      </div>
+      <svg class="hero-stage__script-stroke" viewBox="0 0 320 18" fill="none">
+        <path class="hero-stage__script-path" d="M8 11 C88 3, 212 16, 312 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <p class="hero-stage__script-sub">Дарить - это искусство</p>
+    </div>
+    </div>
+
+    <!-- About Studio Section -->
+    <section class="about" id="about">
+      <div class="container about__container">
+        <div class="about__content">
+          <div class="about__eyebrow">
+            <span class="about__eyebrow-line" aria-hidden="true"></span>
+            <span class="about__eyebrow-text">О студии</span>
+          </div>
+
+          <h2 class="about__title">
+            <span class="about__title-line">Флористика как</span>
+            <span class="about__title-line"><em>искусство</em> в каждом сезоне</span>
+          </h2>
+
+          <p class="about__text">
+            SEASONS это цветочное ателье в Балашихе. Мы создаем авторские букеты и композиции с чистой эстетикой, вниманием к фактурам и живой гармонией оттенков.
+          </p>
+          <p class="about__text">
+            Каждая работа собирается вручную из свежих поставок. Мы берем на себя подбор палитры, фирменную упаковку с аквапаком, каллиграфическую открытку и бережную доставку точно ко времени.
+          </p>
+
+          <ul class="about__list">
+            <li class="about__list-item">Авторские сезонные букеты</li>
+            <li class="about__list-item">Свадебная флористика и декор</li>
+            <li class="about__list-item">Интерьерные и корпоративные заказы</li>
+            <li class="about__list-item">Свежие поставки 4 раза в неделю</li>
+            <li class="about__list-item">Аквапак, питание Chrysal и открытка</li>
+            <li class="about__list-item">Фото готового букета перед отправкой</li>
+          </ul>
+        </div>
+
+        <div class="about__side">
+          <div class="about__media">
+            <img src="img/about/bouquet.webp" alt="Авторский букет студии SEASONS" class="about__img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-head__title">Направления флористики</h2>
+          <p class="section-head__subtitle">Каждое направление воплощает смену времен года, чистоту фактур и авторский взгляд на форму</p>
+        </div>
+
+        <div class="collections__grid">
+          <article class="collection-card js-filter-trigger" data-target-category="wedding">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/collections/wedding.jpg" 
+                alt="Свадебные букеты SEASONS" 
+                class="collection-card__img"
+                style="--card-img-zoom: 1;"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Exclusive Atelier</span>
+              <h3 class="collection-card__title">Свадебные букеты</h3>
+              <p class="collection-card__desc">Круглые и вертикальные букеты невесты. Подбираем форму и состав с учетом ваших пожеланий.</p>
+              <span class="collection-card__link">Смотреть букеты -></span>
+            </div>
+          </article>
+
+          <article class="collection-card js-filter-trigger" data-target-category="compositions">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/catalog/compositions/comp1.jpg" 
+                alt="Цветочные композиции" 
+                class="collection-card__img"
+                style="--card-img-zoom: 1;"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Floral Objects</span>
+              <h3 class="collection-card__title">Композиции</h3>
+              <p class="collection-card__desc">Авторские цветочные композиции в шляпных коробках, корзинах и керамических кашпо.</p>
+              <span class="collection-card__link">Смотреть коллекцию -></span>
+            </div>
+          </article>
+
+          <article class="collection-card js-filter-trigger" data-target-category="newyear">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/collections/newyear.jpg" 
+                alt="Новогодняя капсула SEASONS" 
+                class="collection-card__img"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Limited Edition</span>
+              <h3 class="collection-card__title">Новогоднее чудо</h3>
+              <p class="collection-card__desc">Хвоя Нобилис, теплые акценты и праздничные композиции для интерьера.</p>
+              <span class="collection-card__link">Смотреть коллекцию -></span>
+            </div>
+          </article>
+
+          <article class="collection-card js-filter-trigger" data-target-category="seasonal">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/catalog/seasonal/sez1.jpg" 
+                alt="Сезонные композиции" 
+                class="collection-card__img"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Natural Aesthetics</span>
+              <h3 class="collection-card__title">Сезонные букеты</h3>
+              <p class="collection-card__desc">Живая палитра текущего сезона, полевые акценты и свежесть природы.</p>
+              <span class="collection-card__link">Смотреть коллекцию -></span>
+            </div>
+          </article>
+
+          <article class="collection-card js-filter-trigger" data-target-category="interior">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/catalog/interior/int1.jpg" 
+                alt="Интерьерные букеты" 
+                class="collection-card__img"
+                style="--card-img-zoom: 1;"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Interior Space</span>
+              <h3 class="collection-card__title">Интерьерные букеты</h3>
+              <p class="collection-card__desc">Скульптурные формы и стойкие сорта для оформления жилых и общественных пространств.</p>
+              <span class="collection-card__link">Смотреть коллекцию -></span>
+            </div>
+          </article>
+
+          <article class="collection-card js-filter-trigger" data-target-category="corporate">
+            <div class="collection-card__holes" aria-hidden="true">
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <span class="collection-card__hole"></span>
+              <svg class="collection-card__stitch" viewBox="0 0 68 18" fill="none">
+                <path class="collection-card__stitch-path" d="M 10 9 Q 22 3 34 9 Q 46 15 58 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="collection-card__media">
+              <img 
+                src="img/catalog/corporate/corp1.jpg" 
+                alt="Корпоративные букеты" 
+                class="collection-card__img"
+                style="--card-img-zoom: 1.2;"
+              >
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__badge">Business & Events</span>
+              <h3 class="collection-card__title">Корпоративные букеты</h3>
+              <p class="collection-card__desc">Сдержанная деловая эстетика, поздравительные наборы и флористика в цветах вашего бренда.</p>
+              <span class="collection-card__link">Смотреть коллекцию -></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-head__title">Каталог букетов</h2>
+          <p class="section-head__subtitle">Каждый букет собирается флористом индивидуально в фирменной упаковке SEASONS</p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="catalog__tabs" role="tablist">
+          <button class="catalog__tab catalog__tab--active js-tab" data-category="all" role="tab">Все букеты</button>
+          <button class="catalog__tab js-tab" data-category="wedding" role="tab">Свадебные</button>
+          <button class="catalog__tab js-tab" data-category="newyear" role="tab">Новогодние</button>
+          <button class="catalog__tab js-tab" data-category="seasonal" role="tab">Сезонные</button>
+          <button class="catalog__tab js-tab" data-category="interior" role="tab">Интерьерные</button>
+          <button class="catalog__tab js-tab" data-category="corporate" role="tab">Корпоративные</button>
+          <button class="catalog__tab js-tab" data-category="compositions" role="tab">Композиции</button>
+          <button class="catalog__tab js-tab" data-category="giftwrap" role="tab">Упаковка подарков</button>
+        </div>
+
+        <!-- Mobile Filter Bar -->
+        <div class="catalog__filterbar js-filterbar">
+          <button
+            type="button"
+            class="catalog__filter-toggle js-filter-toggle"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="catalog-filter-list"
+          >
+            <span class="catalog__filter-label">Категория</span>
+            <span class="catalog__filter-current js-filter-current">Все букеты</span>
+            <svg class="catalog__filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="catalog__filter-list js-filter-list" id="catalog-filter-list" role="listbox" hidden>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="all" role="option" aria-selected="true">Все букеты</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="wedding" role="option" aria-selected="false">Свадебные</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="newyear" role="option" aria-selected="false">Новогодние</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="seasonal" role="option" aria-selected="false">Сезонные</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="interior" role="option" aria-selected="false">Интерьерные</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="corporate" role="option" aria-selected="false">Корпоративные</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="compositions" role="option" aria-selected="false">Композиции</button></li>
+            <li><button type="button" class="catalog__filter-option js-filter-option" data-category="giftwrap" role="option" aria-selected="false">Упаковка подарков</button></li>
+          </ul>
+        </div>
+
+        <!-- Products Grid (Порядок карточек: по 1 из каждой категории по очереди) -->
+        <div class="catalog__grid js-catalog-grid">
+          
+          <!-- 1. Свадебный -->
+          <article class="product-card js-product-item" data-category="wedding">
+            <div class="product-card__media">
+              <img src="img/catalog/wedding/svad1.jpg" alt="Свадебный букет эквадорская роза" class="product-card__img">
+              <span class="product-card__tag">Свадебный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Эквадорская роза</h3>
+              <p class="product-card__meta">Классический свадебный букет из парфюмированной пионовидной розы White Ohara</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Сезонный -->
+          <article class="product-card js-product-item" data-category="seasonal">
+            <div class="product-card__media">
+              <img src="img/catalog/seasonal/sez1.jpg" alt="Сезонный букет в белой подарочной коробке" class="product-card__img">
+              <span class="product-card__tag">Сезонный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Садовые розы</h3>
+              <p class="product-card__meta">Садовые розы, хризантемы, ароматная маттиола, вибурнум и салатовый амариллис</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Интерьерный -->
+          <article class="product-card js-product-item" data-category="interior">
+            <div class="product-card__media">
+              <img src="img/catalog/interior/int1.jpg" alt="Интерьерный букет из подсолнухов в стеклянной вазе" class="product-card__img">
+              <span class="product-card__tag">Интерьерный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Солнечные подсолнухи</h3>
+              <p class="product-card__meta">Объемная охапка свежих подсолнухов в прозрачной стеклянной вазе для интерьера</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Корпоративный -->
+          <article class="product-card js-product-item" data-category="corporate">
+            <div class="product-card__media">
+              <img src="img/catalog/corporate/corp1.jpg" alt="Корпоративный букет из белых пионовидных тюльпанов" class="product-card__img">
+              <span class="product-card__tag">Корпоративный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Белые тюльпаны</h3>
+              <p class="product-card__meta">Монобукет из белых пионовидных тюльпанов в матовой упаковке с фирменной лентой SEASONS</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Композиция -->
+          <article class="product-card js-product-item" data-category="compositions">
+            <div class="product-card__media">
+              <img src="img/catalog/compositions/comp1.jpg" alt="Цветочная композиция в бордовой бархатной коробке" class="product-card__img">
+              <span class="product-card__tag">Композиция</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Бордо и бархат</h3>
+              <p class="product-card__meta">Пышные гвоздики, хризантемы и белые розы с эвкалиптом в бордовой бархатной коробке</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Свадебный -->
+          <article class="product-card js-product-item" data-category="wedding">
+            <div class="product-card__media">
+              <img src="img/catalog/wedding/svad2.jpg" alt="Свадебный букет из белых георгинов, орхидей и антуриумов" class="product-card__img">
+              <span class="product-card__tag">Свадебный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Белый антуриум и орхидея</h3>
+              <p class="product-card__meta">Вертикальный букет из сезонных георгин, антуриумов и орхидеи фаленопсис</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov1.jpg" alt="Новогодняя ель из белой гипсофилы с красным бантом" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Интерьерная ель</h3>
+              <p class="product-card__meta">Интерьерная ель из воздушной белой гипсофилы в красной коробке. Декорирована бархатными лентами</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Свадебный -->
+          <article class="product-card js-product-item" data-category="wedding">
+            <div class="product-card__media">
+              <img src="img/catalog/wedding/svad3.jpg" alt="Свадебный букет с каллами и коралловыми георгинами" class="product-card__img">
+              <span class="product-card__tag">Свадебный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Терракотовая калла</h3>
+              <p class="product-card__meta">Букет вертикальной сборки из георгин, калл и аллиума, перевязан репсовой лентой</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov2.jpg" alt="Новогодняя декоративная ель из золотистых бархатных лент" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Золотой бархат</h3>
+              <p class="product-card__meta">Дизайнерская настольная ель на металлической ножке с горчичными бархатными бантами</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Свадебный -->
+          <article class="product-card js-product-item" data-category="wedding">
+            <div class="product-card__media">
+              <img src="img/catalog/wedding/svad4.jpg" alt="Свадебный букет из белых орхидей, калл и протеи" class="product-card__img">
+              <span class="product-card__tag">Свадебный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Орхидея и протея</h3>
+              <p class="product-card__meta">Букет из калл, орхидеи фаленопсис и нутана</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov3.jpg" alt="Новогодняя декоративная ель из бархатных атласных лент" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Пудровые банты</h3>
+              <p class="product-card__meta">Нежная настольная ель из пудрово-розовых бархатных лент на металлической подставке</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13. Свадебный -->
+          <article class="product-card js-product-item" data-category="wedding">
+            <div class="product-card__media">
+              <img src="img/catalog/wedding/svad5.jpg" alt="Свадебный букет из белых пионов и эхинопса" class="product-card__img">
+              <span class="product-card__tag">Свадебный</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Белые пионы</h3>
+              <p class="product-card__meta">Букет классической формы из пионов и эхинопса</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov4.jpg" alt="Новогодний венок из красного мха с белым бантом" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Красный мох и шерсть</h3>
+              <p class="product-card__meta">Фактурный венок из красного стабилизированного мха, дополненный объемным белым бантом</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15. Упаковка подарков -->
+          <article class="product-card js-product-item" data-category="giftwrap">
+            <div class="product-card__media">
+              <img src="img/catalog/giftwrap/gift1.jpg" alt="Подарочная упаковка с бордовой бархатной лентой" class="product-card__img">
+              <span class="product-card__tag">Упаковка подарков</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Подарок в бордовой ленте</h3>
+              <p class="product-card__meta">Праздничное оформление подарка в бумаге с цветочным узором, бордовая лента и кисть</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 16. Упаковка подарков -->
+          <article class="product-card js-product-item" data-category="giftwrap">
+            <div class="product-card__media">
+              <img src="img/catalog/giftwrap/gift2.jpg" alt="Подарочная упаковка с оливковой бархатной лентой и шарами" class="product-card__img">
+              <span class="product-card__tag">Упаковка подарков</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Подарок в оливковой ленте</h3>
+              <p class="product-card__meta">Упаковка подарка в бумаге с ботаническим принтом, оливковый бархат и серебристые шары</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 17. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov7.jpg" alt="Новогодний венок из пихты нобилис с серебристыми шарами" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Венок из микса хвои</h3>
+              <p class="product-card__meta">Венок из микса хвои. Декорирован серебряными шарами</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 18. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov8.jpg" alt="Новогодний венок из можжевельника с красным бантом" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Минималистичный венок</h3>
+              <p class="product-card__meta">Минималистичный венок из свежих веток кипариса. Декорирован бархатным бантом. Размещается на дверную ручку</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 19. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov9.jpg" alt="Новогодний хвойный венок с красными бантами" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Венок новогодний</h3>
+              <p class="product-card__meta">Венок новогодний из микса хвои. Декорирован бархатными лентами</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 20. Новогодний -->
+          <article class="product-card js-product-item" data-category="newyear">
+            <div class="product-card__media">
+              <img src="img/catalog/newyear/nov10.jpg" alt="Новогодняя композиция в кубке с серебристыми свечами" class="product-card__img">
+              <span class="product-card__tag">Новогодний</span>
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">Композиция в фужере</h3>
+              <p class="product-card__meta">Композиция в фужере из микса свежей хвои</p>
+              <div class="product-card__footer">
+                <button type="button" class="btn btn--small btn--primary js-open-order-choice">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Кнопка Еще -->
+        <div class="catalog__actions">
+          <button type="button" class="btn btn--outline catalog__more-btn js-catalog-more">
+            Еще
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care Guide Section -->
+    <section class="care" id="care">
+      <div class="container">
+        <div class="care__inner">
+          <div class="care__header">
+            <span class="care__badge">Памятка SEASONS</span>
+            <h2 class="care__title">Правила ухода за срезанными цветами</h2>
+            <p class="care__lead">
+              Мы сопровождаем каждый букет карточкой с инструкцией, чтобы цветы радовали вас как можно дольше
+            </p>
+          </div>
+
+          <div class="care__grid">
+            <div class="care-step">
+              <span class="care-step__num">01</span>
+              <h3 class="care-step__title">Подготовка стеблей</h3>
+              <p class="care-step__text">Снимите упаковочную бумагу и обрежьте стебли на 1-2 сантиметра под углом 45 градусов острым секатором или ножом.</p>
+            </div>
+            <div class="care-step">
+              <span class="care-step__num">02</span>
+              <h3 class="care-step__title">Удаление листвы</h3>
+              <p class="care-step__text">Удалите нижние листья, которые находятся ниже уровня воды в вазе, чтобы исключить развитие бактерий.</p>
+            </div>
+            <div class="care-step">
+              <span class="care-step__num">03</span>
+              <h3 class="care-step__title">Чистая вода</h3>
+              <p class="care-step__text">Поставьте букет в тщательно вымытую вазу с прохладной проточной водой и добавьте питательную подкормку.</p>
+            </div>
+            <div class="care-step">
+              <span class="care-step__num">04</span>
+              <h3 class="care-step__title">Обновление среза</h3>
+              <p class="care-step__text">Регулярно меняйте воду и освежайте срез стеблей острым секатором каждые 2-3 дня.</p>
+            </div>
+            <div class="care-step">
+              <span class="care-step__num">05</span>
+              <h3 class="care-step__title">Температурный режим</h3>
+              <p class="care-step__text">Держите букет вдали от прямых солнечных лучей, сквозняков и радиаторов тепла при температуре 18-22 градусов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery & Packaging -->
+    <section class="delivery" id="delivery">
+      <div class="container">
+        <div class="delivery__inner">
+          <div class="delivery__info">
+            <span class="delivery__tag">Сервис & Упаковка</span>
+            <h2 class="delivery__title">Каждая деталь тщательно продумана</h2>
+            <p class="delivery__text">
+              Мы упаковываем каждый букет в фирменные матовые материалы SEASONS, снабжаем временным аквапаком с водой, пакетиком питания Chrysal и конвертом с персональной открыткой.
+            </p>
+
+            <ul class="delivery__features">
+              <li class="delivery__feature-item">
+                <span class="delivery__feature-bullet">•</span>
+                <div>
+                  <strong>Аквапак в дорогу</strong> - букет находится в воде на протяжении всей доставки
+                </div>
+              </li>
+              <li class="delivery__feature-item">
+                <span class="delivery__feature-bullet">•</span>
+                <div>
+                  <strong>Фирменный пакет с ручками</strong> - удобная транспортировка и премиальный вид
+                </div>
+              </li>
+              <li class="delivery__feature-item">
+                <span class="delivery__feature-bullet">•</span>
+                <div>
+                  <strong>Открытка с вашим текстом</strong> - бесплатно подпишем каллиграфическим почерком
+                </div>
+              </li>
+              <li class="delivery__feature-item">
+                <span class="delivery__feature-bullet">•</span>
+                <div>
+                  <strong>Фото перед отправкой</strong> - согласуем композицию в мессенджере
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Order Form -->
+          <div class="delivery__card order-card" id="order">
+            <h3 class="delivery__card-title">Оформление заказа</h3>
+            <p class="order-card__lead">Оставьте контакты - флорист перезвонит в течение 10 минут, уточнит состав букета и адрес доставки.</p>
+
+            <form class="order-card__form js-order-form">
+              <div class="form-group">
+                <label class="form-label" for="order-name">Ваше имя</label>
+                <input type="text" id="order-name" name="name" class="form-input" placeholder="Анастасия" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="order-phone">Номер телефона</label>
+                <div class="form-input-wrap">
+                  <span class="form-input-ghost" aria-hidden="true"><span class="form-input-ghost__typed">+7 </span><span class="form-input-ghost__hint">(999) 123-45-67</span></span>
+                  <input type="tel" id="order-phone" name="phone" class="form-input form-input--phone" value="+7 " placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="order-comment">Пожелания или текст открытки</label>
+                <textarea id="order-comment" name="comment" class="form-textarea" rows="3" placeholder="Адрес, удобное время, текст открытки..."></textarea>
+              </div>
+              <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="brand-logo footer__logo">
+            <span class="brand-logo__letter">S</span>
+            <span class="brand-logo__letter brand-logo__letter--accent">
+              E
+              <svg class="brand-logo__petal" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10,2 C13,6 16,10 10,18 C4,10 7,6 10,2 Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-logo__letter">A</span>
+            <span class="brand-logo__letter">S</span>
+            <span class="brand-logo__letter">O</span>
+            <span class="brand-logo__letter">N</span>
+            <span class="brand-logo__letter">S</span>
+          </div>
+          <p class="footer__brand-quote">
+            Флористический бренд, который воплощает гармонию природы и искусство флористики.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Навигация</h4>
+          <ul class="footer__list">
+            <li><a href="#collections">Коллекции</a></li>
+            <li><a href="#catalog">Каталог</a></li>
+            <li><a href="#care">Памятка по уходу</a></li>
+            <li><a href="#delivery">Доставка и оплата</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Контакты</h4>
+          <p class="footer__text">Балашиха, ул. Заречная, д. 32</p>
+          <p class="footer__text">Ежедневно: 10:00 - 20:00</p>
+          <p class="footer__text"><a href="tel:+79255370808" class="footer__link">+7 (925) 537-08-08</a></p>
+          <p class="footer__text">VK: <a href="https://vk.ru/clubkolekina" target="_blank" rel="noopener noreferrer" class="footer__link">@clubkolekina</a></p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 SEASONS Atelier. Все права защищены.</p>
+        <p>Дарить - это искусство</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Choice Modal -->
+  <div class="order-choice js-order-choice" aria-hidden="true">
+    <div class="order-choice__overlay js-close-order-choice"></div>
+    <div class="order-choice__dialog">
+      <button type="button" class="order-choice__close js-close-order-choice" aria-label="Закрыть">✕</button>
+      <div class="order-choice__content">
+        <h3 class="order-choice__title">Оформление заказа</h3>
+        <p class="order-choice__subtitle">Выберите удобный способ связи с флористом ателье:</p>
+        <div class="order-choice__actions">
+          <a href="https://t.me/maria_flow88" target="_blank" rel="noopener noreferrer" class="btn btn--outline order-choice__btn order-choice__btn--tg">
+            <svg class="order-choice__btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.6 3.6L2.9 10.8C1.6 11.3 1.6 12.1 2.7 12.4L7.5 13.9L18.6 6.9C19.1 6.6 19.6 6.8 19.2 7.1L10.2 15.3H10.1L9.8 19.8C10.2 19.8 10.4 19.6 10.7 19.3L13.1 17L18.1 20.7C19 21.2 19.7 20.9 19.9 19.8L22.9 5.6C23.2 4.3 22.4 3.7 21.6 3.6Z"/>
+            </svg>
+            Телеграм
+          </a>
+          <button type="button" class="btn btn--primary order-choice__btn order-choice__btn--form js-order-choice-scroll">
+            Заявка
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callback / Order Modal -->
+  <div class="modal js-modal" aria-hidden="true">
+    <div class="modal__overlay js-close-modal"></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close js-close-modal" aria-label="Закрыть">✕</button>
+      <div class="modal__content">
+        <h3 class="modal__title">Оформление заказа</h3>
+        <p class="modal__subtitle">Оставьте ваши контакты, флорист перезвонит в течение 10 минут для подтверждения и адреса доставки.</p>
+        
+        <form class="modal__form js-order-form">
+          <div class="form-group">
+            <label class="form-label" for="modal-name">Ваше имя</label>
+            <input type="text" id="modal-name" class="form-input" placeholder="Анастасия" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-phone">Номер телефона</label>
+            <div class="form-input-wrap">
+              <span class="form-input-ghost" aria-hidden="true"><span class="form-input-ghost__typed">+7 </span><span class="form-input-ghost__hint">(999) 123-45-67</span></span>
+              <input type="tel" id="modal-phone" name="phone" class="form-input form-input--phone" value="+7 " placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-comment">Пожелания или текст записки</label>
+            <textarea id="modal-comment" class="form-textarea" rows="3" placeholder="Укажите удобное время, текст открытки..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast js-toast" aria-live="polite"></div>
+  <script src="js/script.js?v=4"></script>
+</body>
+</html>
