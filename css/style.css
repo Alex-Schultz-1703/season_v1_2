@@ -1422,8 +1422,8 @@ html {
     gap: 36px;
   }
 
-  .about__media {
-    height: 360px;
+  .about__side {
+    display: none;
   }
 }
 
