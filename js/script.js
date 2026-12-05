@@ -830,7 +830,33 @@ document.addEventListener('DOMContentLoaded', () => {
               });
             }
 
+            function getStaircaseLayout() {
+              const xPattern = [0.18, 0.50, 0.82, 0.50];
+              const yOffsets = [];
+              let curY = 130;
+              collectionCards.forEach((_, idx) => {
+                if (idx > 0) {
+                  const prevX = xPattern[(idx - 1) % 4];
+                  const curX = xPattern[idx % 4];
+                  if (curX === 0.50 && idx >= 3) curY += 410;
+                  else if (prevX === 0.50 && curX === 0.18) curY += 330;
+                  else curY += 310;
+                }
+                yOffsets.push(curY);
+              });
+              return {
+                xPattern,
+                yOffsets,
+                gridHeight: yOffsets.length ? yOffsets[yOffsets.length - 1] + 660 : 0
+              };
+            }
+
             function buildFlowPath() {
+              const layout = getStaircaseLayout();
+              if (collectionsGrid && layout.gridHeight > 0) {
+                collectionsGrid.style.height = layout.gridHeight + 'px';
+              }
+
               flowSvg.style.height = '0px';
               const mainRect = mainEl.getBoundingClientRect();
               const w = mainEl.scrollWidth;
@@ -876,21 +902,17 @@ document.addEventListener('DOMContentLoaded', () => {
               const anchorIndices = [];
               const exitIndices = [];
 
-              if (gridR && collectionCards.length >= 6) {
+              if (gridR && collectionCards.length > 0) {
                 pts.push({ x: w * 0.06, y: colR.top + 30 });
 
                 const gw = gridR.width;
                 const gl = gridR.left;
                 const gt = gridR.top;
 
-                const anchors = [
-                  { x: gl + gw * 0.18, y: gt + 130 },
-                  { x: gl + gw * 0.50, y: gt + 440 },
-                  { x: gl + gw * 0.82, y: gt + 750 },
-                  { x: gl + gw * 0.50, y: gt + 1160 },
-                  { x: gl + gw * 0.18, y: gt + 1490 },
-                  { x: gl + gw * 0.50, y: gt + 1900 }
-                ];
+                const anchors = collectionCards.map((_, idx) => ({
+                  x: gl + gw * layout.xPattern[idx % 4],
+                  y: gt + layout.yOffsets[idx]
+                }));
 
                 anchors.forEach((pt) => {
                   enterIndices.push(pts.length);
@@ -1003,6 +1025,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           }
         }
+
+        return () => {
+          if (collectionsGrid) collectionsGrid.style.height = '';
+        };
       });
 
       heroDiveMM.add('(max-width: 900px)', () => {
